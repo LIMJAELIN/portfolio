@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <SiteLayout
-  title="Stock-manager Logic Deep Dive | 임재린"
+  title="Stock-manager 평가 데이터 검증 | 임재린"
   description="Stock-manager에서 미래정보 누수와 평가 기준 불일치를 막고, 입력 근거가 부족하면 이미 나온 결과까지 폐기한 과정을 정리한 심화 사례입니다."
 >
   <header class="case-hero">
@@ -14,10 +14,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="case-hero-grid">
         <div>
           <p class="eyebrow">Deep Dive · 평가 로직 / 데이터 정합성</p>
-          <h1>전략 결과를 어디까지 믿어도 되는가</h1>
+          <h1>Stock-manager 평가 데이터 검증</h1>
           <p class="case-lead">
-            이전 프로젝트 Stock-manager에서 가장 오래 남은 문제는 전략 자체보다
-            “이 결과를 계산해도 되는 데이터와 평가 환경인가?”였습니다.
+            과거 데이터로 투자 규칙을 평가할 때 미래 가격 정보가 분석에 섞이지 않도록 구간과 입력 조건을 확인했습니다.
           </p>
           <div class="case-metric">과거시점 재현 · 평가 기준 검증 · 조건 미충족 시 중단</div>
         </div>
@@ -34,7 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <article class="case-body">
     <section class="case-section">
-      <h2>01. 좋은 숫자가 나와도 먼저 의심했습니다</h2>
+      <h2>01. 당시 이용할 수 있었던 데이터만 사용했습니다</h2>
       <p>
         여기서 투자 전략은 언제 어떤 종목을 사고팔지 정한 규칙입니다. 초기에는 이런 규칙을 만들고 과거 데이터에 적용해 결과를 확인했습니다.
         하지만 과거 시점의 의사결정을 재현하려면 당시 실제로 알 수 있었던 데이터, 실행 시점, 평가 대상 종목 범위, 보유기간까지 함께 맞아야 했습니다.
@@ -45,7 +44,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section class="case-section">
-      <h2>02. 미래 데이터를 입력에서 아예 분리했습니다</h2>
+      <h2>02. 분석 구간과 검증 구간을 분리했습니다</h2>
       <p>
         81개 거래일을 준비 구간 20일, 분석 구간 41일, 테스트 구간 10일, 최종 검증 구간 10일로 고정했습니다.
         매수·매도 조건을 계산할 때는 앞의 준비·분석 구간만 입력으로 사용하도록 분리했습니다.
@@ -57,7 +56,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="flow-step">최종 검증 10</div>
       </div>
       <p>
-        중요한 건 구간 이름보다 검증 방식이었습니다.
         테스트·최종 검증 구간의 시가·고가·저가·종가·거래량을 극단적인 값으로 바꿔도 앞선 분석 결과와 산출물 해시가 그대로여야 하는 회귀 테스트를 두었습니다.
         “미래정보를 쓰지 않았다”고 선언하는 대신, <strong>미래 영역을 바꿔도 과거 결과가 변하지 않는지</strong>를 확인한 것입니다.
       </p>
@@ -85,7 +83,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section class="case-section">
-      <h2>03. 데이터가 있어도 평가할 수 없는 경우가 있었습니다</h2>
+      <h2>03. 데이터 정밀도와 평가 기준이 맞지 않으면 중단했습니다</h2>
       <p>
         결과를 계산하기 전에 가격 데이터의 정밀도, 전략 보유기간, 평가 대상 범위, 당시 정보 이용 가능 여부, 체결 가정, 포지션(매수한 종목과 보유 상태)의 기록 방식이 서로 맞는지 확인했습니다.
         중요한 기준이 맞지 않으면 결과를 억지로 만들지 않고 <strong>평가 준비 안 됨</strong> 상태로 중단했습니다.
@@ -114,7 +112,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section class="case-section">
-      <h2>04. 이미 나온 결과도 버렸습니다</h2>
+      <h2>04. 입력 구간 오류를 찾아 기존 결과를 폐기했습니다</h2>
       <p>
         분석 구간과 입력 규칙을 고정하고 실제 평가를 실행한 뒤, 입력 구간을 분리하는 로직에 문제가 있다는 걸 발견했습니다.
         이미 계산된 결과를 참고용으로 남기지 않고 <strong>전체 결과를 무효 처리</strong>했습니다.
@@ -131,13 +129,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="flow-step">포지션 상태 흐름 수정</div>
       </div>
       <p>
-        포지션 상태 처리 문제를 고친 뒤에도 남은 데이터 불확실성 때문에 성과 결론은 계속 막아뒀습니다.
-        좋은 결과를 만드는 것보다 <strong>근거가 틀렸다면 좋은 결과도 버리는 것</strong>을 우선했습니다.
+        포지션 상태 처리 문제를 수정한 뒤에도 데이터 근거가 부족한 평가 결과는 성과 판단에 사용하지 않았습니다.
       </p>
     </section>
 
     <section class="case-section">
-      <h2>05. 외부 데이터 형식도 추측해서 맞추지 않았습니다</h2>
+      <h2>05. 원본 응답으로 종목 식별자와 데이터 시각을 확인했습니다</h2>
       <p>
         과거시점 재현용 데이터를 확보하는 과정에서도 처음부터 잘 풀리진 않았습니다.
         초기 외부 데이터 제공처 검증에서는 162번 요청했지만 실제 평가에 사용할 수 있는 가격 데이터가 한 건도 나오지 않았고, 원인은 안정적으로 사용할 종목 식별자를 찾지 못한 것이었습니다.
@@ -153,14 +150,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </p>
     </section>
 
-    <section class="case-section">
-      <div class="result-panel">
-        <strong>데이터가 존재한다고 해서 유효한 의사결정 데이터인 것은 아니다</strong>
-        <p>
-          시간, 포지션 상태 흐름, 체결 기준, 데이터 출처가 맞지 않으면 다음 계산으로 넘기지 않았습니다.
-          조건이 부족하면 잘못된 숫자를 만드는 대신 평가를 보류하고, 이미 나온 결과라도 근거가 깨지면 폐기하는 방향으로 구조를 바꿨습니다.
-        </p>
-      </div>
-    </section>
   </article>
 </SiteLayout>

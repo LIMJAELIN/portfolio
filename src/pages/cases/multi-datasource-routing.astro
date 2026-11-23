@@ -48,7 +48,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <h2>02. 핵심은 DB 이름보다 선택 시점이었습니다</h2>
       <p>
         routing key 자체가 맞아도 물리 Connection이 먼저 확보된 뒤라면 이미 선택된 DB를 바꿀 수 없습니다.
-        결국 중요한 건 <strong>어느 DB를 쓸지 결정하는 시점이 실제 Connection 획득보다 앞서 있는가</strong>였습니다.
+        <strong>실제 Connection을 얻기 전에 사용할 DB가 결정되어야 합니다.</strong>
       </p>
 
       <div class="flow" aria-label="DataSource 라우팅 흐름">
@@ -109,17 +109,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section class="case-section">
-      <h2>06. 구조의 경계</h2>
+      <h2>06. 여러 DB의 변경은 별도 트랜잭션 설계가 필요합니다</h2>
       <p>
         이 구조는 요청에 맞는 DataSource를 선택하는 문제를 해결한 것입니다.
         서로 다른 DB에 걸친 변경을 하나의 local transaction으로 원자적으로 묶는 문제는 별도의 트랜잭션 설계가 필요합니다.
       </p>
     </section>
 
-    <section class="case-section">
-      <h2>07. 정리</h2>
-      <p><strong>서비스 코드에 DB 분기를 퍼뜨리지 않고, 요청 컨텍스트와 Connection 획득 시점을 기준으로 3개 DB 환경을 라우팅했습니다.</strong></p>
-      <p>이 작업에서는 DataSource 이름보다 Spring이 실제 자원을 언제 확보하는지 이해하는 것이 더 중요했습니다.</p>
-    </section>
   </article>
 </SiteLayout>

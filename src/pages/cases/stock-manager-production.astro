@@ -87,7 +87,7 @@ pytest tests/test_runtime_entry_guard.py -k "risk or guard or halt"
     </section>
 
     <section class="case-section">
-      <h2>03. PostgreSQL deadlock — 재시도보다 원인을 없애기</h2>
+      <h2>03. PostgreSQL deadlock 원인 제거</h2>
       <p>
         PostgreSQL 전환 뒤 deadlock과 lock timeout을 구분해 롤백 후 제한적으로 재시도하는 방어를 넣었지만,
         이후 dashboard snapshot 조회에서 실제 <strong>DeadlockDetected</strong>가 다시 발생했습니다.
@@ -159,11 +159,5 @@ pytest tests/test_runtime_entry_guard.py -k "risk or guard or halt"
       </div>
     </section>
 
-    <section class="case-section">
-      <div class="result-panel">
-        <strong>프로토타입 → 클라우드 배포·장애 대응 → 안전성 검증</strong>
-        <p>자동매매 기능의 수보다, 실패했을 때 상태와 판단 근거가 망가지지 않도록 구조를 계속 수정한 과정이 이 프로젝트에서 가장 큰 개발 경험이었습니다.</p>
-      </div>
-    </section>
   </article>
 </SiteLayout>

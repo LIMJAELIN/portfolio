@@ -46,7 +46,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section class="case-section">
-      <h2>02. Troubleshooting — 초기 진입에 꼭 필요한가</h2>
+      <h2>02. 처음 열 때 필요한 작업을 확인했습니다</h2>
       <p>
         하위 탭별 그리드 생성과 조회 시점을 확인해보니, 최초 화면을 쓰는 데 필요하지 않은 탭도 진입과 동시에 준비되고 있었습니다.
         그래서 병목 하나를 더 빠르게 만드는 것보다, 애초에 지금 하지 않아도 되는 작업을 초기 경로에서 빼는 쪽을 선택했습니다.
@@ -110,10 +110,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section class="case-section">
-      <h2>05. 미뤘다고 끝나는 건 아니었습니다</h2>
+      <h2>05. 탭 전환과 사원 변경을 확인했습니다</h2>
       <p>
-        지연 로딩은 호출을 뒤로 보내는 것만으로 끝나지 않습니다. 사용자가 탭을 처음 열 때 필요한 데이터가 준비돼야 하고,
-        사원을 바꿨을 때 이전 상태가 남아서도 안 됩니다.
+        하위 탭을 처음 열었을 때 해당 사원의 데이터가 조회되고, 다른 사원으로 전환하면 이전 데이터가 남지 않는지 확인했습니다.
       </p>
       <ul>
         <li>탭 최초 진입 시 화면과 데이터가 정상적으로 준비되는지</li>
@@ -122,15 +121,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </ul>
     </section>
 
-    <section class="case-section">
-      <h2>06. 정리</h2>
-      <div class="result-panel">
-        <strong>초기 진입과 실제 사용 시점을 분리</strong>
-        <p>
-          화면이 느리다고 바로 DB부터 건드리지 않고, 사용자가 기다리는 경로를 화면과 서버 전체에서 나눠 봤습니다.
-          직접 화면까지 담당했기 때문에 API 응답시간뿐 아니라 호출 시점과 렌더링 비용도 함께 볼 수 있었습니다.
-        </p>
-      </div>
-    </section>
   </article>
 </SiteLayout>
