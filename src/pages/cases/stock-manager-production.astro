@@ -103,7 +103,7 @@ pytest tests/test_runtime_entry_guard.py -k "risk or guard or halt"
     </section>
 
     <section class="case-section">
-      <h2>04. 주문 상태·복구 경계 설계와 테스트</h2>
+      <h2>04. 주문 실패 후 상태 복구</h2>
       <p>
         가상/테스트 주문 경로의 안전성을 검토하면서 응답 유실, 부분 체결 뒤 재기동, 늦게 들어오는 체결,
         두 실행 프로세스의 동시 접근처럼 단순 request/response만으로는 안전하게 처리하기 어려운 조건을 다뤘습니다.
@@ -135,7 +135,7 @@ pytest tests/test_runtime_entry_guard.py -k "risk or guard or halt"
     </section>
 
     <section class="case-section">
-      <h2>05. 자동화에도 우회 경로가 있었습니다</h2>
+      <h2>05. 배포 전 필수 검사가 빠지는 경로</h2>
       <p>
         GitHub Actions의 <code>paths:</code> 조건에 따라 필수 검사가 생성되지 않는 변경 경로를 확인했습니다.
         운영 배포 전에 필요한 검사를 한 단계로 모았습니다.
@@ -147,7 +147,7 @@ pytest tests/test_runtime_entry_guard.py -k "risk or guard or halt"
     </section>
 
     <section class="case-section">
-      <h2>06. 전략 결과도 시스템의 출력으로 봤습니다</h2>
+      <h2>06. 성과 계산 전 입력 조건 확인</h2>
       <p>
         데이터 시점, 보유기간, 실행 기준, 거래 기록이 평가 조건에 맞는지 확인한 뒤 성과를 계산하도록 했습니다.
         입력 근거에 문제가 발견되면 이미 계산한 결과도 폐기하도록 평가 흐름을 바꿨습니다.
