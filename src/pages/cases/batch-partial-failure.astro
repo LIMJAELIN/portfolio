@@ -1,79 +1,31 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { caseUrl } from '../../data/cases';
 ---
 
-<SiteLayout
-  title="재집계 배치의 대상 선별과 부분 실패 격리 | 임재린"
-  description="ERP 재집계 배치에서 원천 변경 여부로 대상을 선별하고, 처리 단위별 트랜잭션과 성공·실패 집계로 부분 실패를 격리한 사례입니다."
->
-  <header class="case-hero">
-    <div class="shell">
-      <div class="breadcrumb"><a href={`${base}/#projects`}>사례 목록</a> &nbsp;/&nbsp; 03. 재집계 배치의 대상 선별과 부분 실패 격리</div>
-      <div class="case-hero-grid">
-        <div>
-          <p class="eyebrow">Case 03 · Production · Transaction / Batch</p>
-          <h1>재집계 배치의 대상 선별과 부분 실패 격리</h1>
-          <p class="case-lead">
-            출퇴근·휴가 등 근태 계산에 쓰이는 기록이 바뀐 대상을 다시 계산하고,
-            한 건의 실패가 전체 배치로 번지지 않도록 처리 단위와 트랜잭션 경계를 나눴습니다.
-          </p>
-          <div class="case-metric">대상 선별 · 독립 처리 · 실패 집계</div>
-        </div>
+<SiteLayout>
+  <section class="case-section">
+    <h2>처리 전 오류와 실행 중 오류</h2>
+    <p>여러 사원의 근무시간을 다시 계산하는 API에서 먼저 요청 형식과 대상 목록을 확인했습니다. 요청 자체가 잘못됐다면 첫 대상을 처리하기 전에 중단합니다.</p>
+    <p>검증을 마친 요청은 사원과 근무일을 한 단위로 처리합니다. Spring의 <code>TransactionTemplate</code>에 <code>REQUIRES_NEW</code>를 적용하고 각 실행의 예외를 트랜잭션 밖에서 처리해 다음 대상으로 넘어가도록 했습니다.</p>
+  </section>
 
-        <dl class="case-facts">
-          <div><dt>Type</dt><dd>Production</dd></div>
-          <div><dt>Focus</dt><dd>Transaction / Batch</dd></div>
-          <div><dt>Backend</dt><dd>Java / Spring Boot</dd></div>
-          <div><dt>Data</dt><dd>MyBatis / Oracle</dd></div>
-        </dl>
+  <section class="case-section">
+    <h2>이미 마감된 날은 실패로 세지 않습니다</h2>
+    <p>결과를 한 가지 오류로 묶으면 담당자가 어떤 대상을 다시 확인해야 하는지 알기 어렵습니다. 실행 결과를 세 가지로 구분해 집계했습니다.</p>
+    <figure class="case-illustration">
+      <figcaption>일근태 재집계 API의 결과</figcaption>
+      <div class="case-sequence">
+        <div><span>01</span><strong>성공</strong><small>해당 사원과 근무일의 집계를 마쳤습니다.</small></div>
+        <div><span>02</span><strong>건너뜀</strong><small>마감된 날짜이거나 필수 원본 기록이 없습니다.</small></div>
+        <div><span>03</span><strong>실패</strong><small>계산 중 오류가 발생해 해당 작업을 마치지 못했습니다.</small></div>
       </div>
-    </div>
-  </header>
+    </figure>
+  </section>
 
-  <article class="case-body">
-    <section class="case-section">
-      <h2>01. 원천 기록 변경에 따른 재계산 대상 선별</h2>
-      <p>
-        출퇴근이나 휴가 기록이 수정되면 해당 날짜의 근무시간을 다시 계산해야 합니다.
-        기존 일별 계산 결과의 갱신 시각과 원천 기록의 변경 시각을 비교해 대상을 골랐습니다.
-      </p>
-    </section>
-
-    <section class="case-section">
-      <h2>02. 재집계 대상은 변경 시점으로 찾았습니다</h2>
-      <p>
-        출퇴근·휴가 등 근태 기록의 변경 시점과 기존 일별 계산 결과의 갱신 시점을 비교했습니다.
-        이미 최신 상태인 대상은 건너뛰고, 근태 기록이 더 나중에 바뀐 경우만 다시 계산하도록 했습니다.
-      </p>
-    </section>
-
-    <section class="case-section">
-      <h2>03. 한 건 실패로 전체를 되돌리지 않도록</h2>
-      <p>
-        서로 독립적인 대상을 한 트랜잭션으로 묶으면 한 건의 오류에도 앞서 처리한 결과까지 롤백됩니다. 예외를 무시하면 실패한 대상을 찾기 어렵습니다.
-      </p>
-      <p>
-        처리 단위별로 독립적인 트랜잭션 경계를 두고, 실패한 단위만 롤백한 뒤 다음 대상을 계속 처리하도록 구성했습니다.
-        이 경계에는 Spring의 REQUIRES_NEW를 사용했습니다.
-      </p>
-
-      <div class="flow" aria-label="배치 처리 단위별 흐름">
-        <div class="flow-step">대상 A · Commit</div>
-        <div class="flow-step emphasis">대상 B · Rollback</div>
-        <div class="flow-step">대상 C · Commit</div>
-        <div class="flow-step">성공 / 실패 집계</div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>04. 자동배치 외에 수동 실행 경로도 뒀습니다</h2>
-      <p>
-        필요한 범위를 다시 실행할 수 있도록 수동 처리 경로를 추가했습니다.
-        처리 단위별 결과를 집계해 어느 대상까지 끝났는지 확인할 수 있게 했습니다.
-      </p>
-      <p>수동 실행 경로에서도 같은 대상 선정과 트랜잭션 규칙을 적용해 필요한 범위만 다시 처리하도록 했습니다.</p>
-    </section>
-  </article>
+  <section class="case-section">
+    <h2>자동 배치에서 빠지던 날짜</h2>
+    <p>정기 배치에는 기존 집계 결과가 있다는 이유로 다시 계산해야 할 날짜까지 제외되는 조건이 있었습니다. 기존 결과가 있어도 재처리가 필요한 날짜가 대상에 포함되도록 선별 조건을 수정했습니다.</p>
+    <p><a href={caseUrl("month-close-rebuild")}>월 마감 정정</a>은 선택한 일별 결과와 월 합계를 함께 갱신해야 하므로 여러 작업을 한 트랜잭션에서 처리했습니다.</p>
+  </section>
 </SiteLayout>

@@ -1,120 +1,20 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<SiteLayout
-  title="Multi DataSource Routing | 임재린"
-  description="여러 DB 환경을 사용하는 ERP에서 요청별 DataSource 선택과 Connection 획득 시점을 함께 고려해 라우팅 구조를 구성한 사례입니다."
->
-  <header class="case-hero">
-    <div class="shell">
-      <div class="breadcrumb"><a href={`${base}/#projects`}>사례 목록</a> &nbsp;/&nbsp; 04. Multi DataSource Routing</div>
-      <div class="case-hero-grid">
-        <div>
-          <p class="eyebrow">Case 04 · Production · Spring / Database</p>
-          <h1>Multi DataSource Routing</h1>
-          <p class="case-lead">
-            같은 ERP 기능이라도 어떤 회사·환경의 요청인지에 따라 연결해야 할 DB가 달랐습니다.
-            기능 코드 곳곳에 DB 분기를 넣지 않고, 요청 컨텍스트와 실제 Connection 획득 시점을 기준으로 라우팅 구조를 구성했습니다.
-          </p>
-          <div class="case-metric">3개 DB 환경 · 요청별 동적 라우팅</div>
-        </div>
+<SiteLayout>
+  <section class="case-section">
+    <h2>관계사 자료를 조회하기 전에</h2>
+    <p>ERP에는 회사에 따라 서로 다른 데이터베이스를 사용하는 공통 연결 구조가 있었습니다. 제가 맡은 부분은 관계사 조회 요청에서 접근 권한을 확인하고 해당 조회에 사용할 DB를 선택한 뒤 요청 상태를 정리하는 일이었습니다.</p>
+  </section>
 
-        <dl class="case-facts">
-          <div><dt>Type</dt><dd>Production</dd></div>
-          <div><dt>Focus</dt><dd>DataSource routing</dd></div>
-          <div><dt>Backend</dt><dd>Java / Spring Boot</dd></div>
-          <div><dt>Data</dt><dd>Oracle / HikariCP</dd></div>
-        </dl>
-      </div>
-    </div>
-  </header>
+  <section class="case-section">
+    <h2>같은 환경과 다른 환경을 구분했습니다</h2>
+    <p>먼저 현재 회사가 요청한 관계사의 정보를 조회할 수 있는지 검사했습니다. 대상 회사의 서버 정보를 기존 DB 선택 키에 매핑하고, 같은 환경이면 현재 연결을 사용했습니다. 다른 환경일 때만 조회 전에 라우팅 키를 지정했습니다.</p>
+  </section>
 
-  <article class="case-body">
-    <section class="case-section">
-      <h2>01. 기능은 같아도 연결할 DB가 달랐습니다</h2>
-      <p>
-        하나의 ERP 애플리케이션에서 같은 서비스 로직을 사용하지만, 요청이 들어온 회사와 환경에 따라 서로 다른 DB를 사용해야 했습니다.
-        서비스마다 “이 경우에는 A DB, 저 경우에는 B DB” 같은 분기를 넣으면 업무 로직과 연결 정보가 섞이게 됩니다.
-      </p>
-      <p>
-        그래서 서비스 코드는 DB 종류를 직접 알지 않도록 하고, 요청 초기에 현재 사용할 DB를 식별한 뒤 공통 라우팅 계층에서 선택하도록 했습니다.
-      </p>
-    </section>
-
-    <section class="case-section">
-      <h2>02. 핵심은 DB 이름보다 선택 시점이었습니다</h2>
-      <p>
-        routing key 자체가 맞아도 물리 Connection이 먼저 확보된 뒤라면 이미 선택된 DB를 바꿀 수 없습니다.
-        <strong>실제 Connection을 얻기 전에 사용할 DB가 결정되어야 합니다.</strong>
-      </p>
-
-      <div class="flow" aria-label="DataSource 라우팅 흐름">
-        <div class="flow-step">요청 진입</div>
-        <div class="flow-step">회사 / 환경 식별</div>
-        <div class="flow-step emphasis">Routing Key 결정</div>
-        <div class="flow-step">Connection 획득</div>
-        <div class="flow-step">Target DB 사용</div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>03. DB 선택 책임은 라우팅 계층에 모았습니다</h2>
-      <p>
-        요청 컨텍스트는 현재 사용할 DB를 식별할 정보만 제공하고, 실제 DataSource 선택은 custom RoutingDataSource가 맡도록 구성했습니다.
-        각 DataSource의 Connection pool은 HikariCP로 관리했습니다.
-      </p>
-      <div class="two-column">
-        <div class="note-box success">
-          <h3>서비스 코드</h3>
-          <ul>
-            <li>업무 로직에 집중</li>
-            <li>DB별 분기 제거</li>
-            <li>현재 요청의 라우팅 기준만 사용</li>
-          </ul>
-        </div>
-        <div class="note-box warning">
-          <h3>라우팅 계층</h3>
-          <ul>
-            <li>요청별 DataSource 선택</li>
-            <li>Connection 획득 전 routing key 확정</li>
-            <li>HikariCP로 각 pool 관리</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <h2>04. Connection을 실제 SQL 시점까지 늦췄습니다</h2>
-      <p>
-        LazyConnectionDataSourceProxy를 사용해 트랜잭션 경계가 만들어졌다는 이유만으로 즉시 물리 Connection을 확보하지 않고,
-        실제 SQL이 필요한 시점까지 획득을 늦췄습니다.
-      </p>
-      <p>
-        이 덕분에 요청 컨텍스트의 routing key가 먼저 정해진 뒤 실제 DataSource가 선택되는 순서를 유지할 수 있었습니다.
-      </p>
-    </section>
-
-    <section class="case-section">
-      <h2>05. 순서가 뒤집히면 잘못된 DB에 붙을 수 있습니다</h2>
-      <p>
-        이 구조에서 가장 피해야 할 경우는 routing key가 정해지기 전에 Connection이 먼저 확정되는 상황입니다.
-        그렇게 되면 요청 컨텍스트가 가리키는 DB와 실제로 연결된 DB가 어긋날 수 있습니다.
-      </p>
-      <p>
-        그래서 라우팅 정보를 설정하는 위치, 서비스 호출 순서, transaction manager와 Connection 획득 흐름을 함께 확인했습니다.
-      </p>
-    </section>
-
-    <section class="case-section">
-      <h2>06. 여러 DB의 변경은 별도 트랜잭션 설계가 필요합니다</h2>
-      <p>
-        이 구조는 요청에 맞는 DataSource를 선택하는 문제를 해결한 것입니다.
-        서로 다른 DB에 걸친 변경을 하나의 local transaction으로 원자적으로 묶는 문제는 별도의 트랜잭션 설계가 필요합니다.
-      </p>
-    </section>
-
-  </article>
+  <section class="case-section">
+    <h2>조회 도중 예외가 발생하면</h2>
+    <p>한 요청에서 설정한 키가 남으면 같은 실행 스레드를 쓰는 다음 요청에 영향을 줄 수 있습니다. 관계사 조회를 위해 지정한 키는 <code>finally</code>에서 제거하고, 조회 중 바꾼 요청의 회사 정보도 원래 값으로 돌려놓았습니다.</p>
+  </section>
 </SiteLayout>

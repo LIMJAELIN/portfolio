@@ -1,58 +1,31 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<SiteLayout
-  title="Windows 근태 수집 앱과 ERP 시스템 연동 | 임재린"
-  description="Windows 근태 수집 앱의 외부 DB 연결, SQLite 동기화, 시간대 오류 진단, 별도 서버와 ERP의 데이터 계약 연계 사례입니다."
->
-  <header class="case-hero">
-    <div class="shell">
-      <div class="breadcrumb"><a href={`${base}/#projects`}>사례 목록</a> &nbsp;/&nbsp; Windows 근태 수집 앱과 ERP 연동</div>
-      <div class="case-hero-grid">
-        <div>
-          <p class="eyebrow">Case 06 · Company Work · Integration / Windows</p>
-          <h1>Windows 근태 수집 앱과 ERP 연동</h1>
-          <p class="case-lead">외부 장비의 데이터베이스, Windows 프로그램, 별도 수집 서버, ERP가 각기 다른 환경에서 동작하는 데이터 연동 사례입니다.</p>
-        </div>
-        <dl class="case-facts">
-          <div><dt>Role</dt><dd>ERP / Integration</dd></div>
-          <div><dt>Client</dt><dd>Electron / Node.js</dd></div>
-          <div><dt>Data</dt><dd>PostgreSQL / SQLite</dd></div>
-          <div><dt>Server</dt><dd>Spring Boot / MyBatis</dd></div>
-        </dl>
+<SiteLayout>
+  <section class="case-section">
+    <h2>같은 기간을 다시 읽어도 전송 상태를 보존했습니다</h2>
+    <p>한 장비의 기록을 읽는 Windows 앱에서 원본 테이블과 기록 순번을 묶어 SQLite에 저장한 기록과 대조했습니다. 처음 보는 기록만 추가해 이전에 보낸 기록의 완료 상태를 유지했습니다.</p>
+    <p>이 장비의 미전송 기록은 100건씩 순서대로 보냈습니다. 성공 응답을 받은 묶음만 완료로 표시하고 전송에 실패하면 중단했습니다.</p>
+    <figure class="case-illustration">
+      <figcaption>합성 데이터 205건으로 두 번째 전송 실패를 재현한 단위 테스트</figcaption>
+      <div class="case-sequence">
+        <div><span>01</span><strong>첫 100건</strong><small>성공 응답을 받아 완료로 표시했습니다.</small></div>
+        <div><span>02</span><strong>다음 100건</strong><small>전송이 실패해 미완료로 남겼습니다.</small></div>
+        <div><span>03</span><strong>마지막 5건</strong><small>전송을 시도하기 전에 작업을 멈췄습니다.</small></div>
       </div>
-    </div>
-  </header>
+    </figure>
+  </section>
 
-  <article class="case-body">
-    <section class="case-section">
-      <h2>01. 시스템 경계</h2>
-      <div class="flow" aria-label="근태 데이터 흐름">
-        <div class="flow-step">외부 장비 DB</div>
-        <div class="flow-step">Windows 수집 앱</div>
-        <div class="flow-step">수집·정규화 서버</div>
-        <div class="flow-step emphasis">ERP 연계</div>
-      </div>
-      <p>Windows 근태 수집 프로그램은 외부 장비 DB를 조회한 뒤 로컬 SQLite에 저장하고 별도 서버로 이벤트를 전송합니다. 서버는 이벤트를 정규화하여 ERP가 조회할 수 있게 제공합니다. 수집 앱의 조회·동기화·전송과 ERP 이벤트 매핑을 담당했습니다.</p>
-    </section>
+  <section class="case-section">
+    <h2>서버에 이미 저장된 기록을 다시 받으면</h2>
+    <p>서버가 기록을 저장한 직후 응답이 끊기면 앱은 같은 기록을 다시 보낼 수 있습니다. 수집 서버의 기존 중복 판정에 더해, 이전에 잘못 분류된 기록을 선별해 고치는 처리를 추가했습니다.</p>
+    <p>장비의 원본 코드로 출퇴근 구분을 판별한 뒤, 새 분류가 명확하고 기존 값과 다를 때만 갱신했습니다. 새 값이 미분류라면 기존 값을 유지했습니다. 이 조건은 Java 단위 테스트로 확인했습니다.</p>
+  </section>
 
-    <section class="case-section">
-      <h2>02. 직접 구현·수정한 작업</h2>
-      <ul>
-        <li>외부 PostgreSQL 근태 이벤트 조회 및 로컬 SQLite 동기화·서버 전송 경로 구현</li>
-        <li>원본 시각 문자열을 KST 기준으로 해석해 UTC로 변환하고 형식 검증과 테스트 보강</li>
-        <li>고객사 Windows PC에서 32비트 ODBC·Access DB 연결 문제를 파악할 수 있는 드라이버 확인 및 데이터 미리보기 기능 구현</li>
-        <li>Windows 설치형 패키지, 기존 로컬 설정·DB 이전과 업데이트 처리 기능 추가</li>
-        <li>별도 Spring 기반 수집 서버의 이벤트 분류 결과를 ERP 조회·매핑 경로와 연결</li>
-      </ul>
-    </section>
-
-    <section class="case-section">
-      <h2>03. 중요한 기술적 경계</h2>
-      <p>수집 서버가 이벤트를 받았다는 것과 ERP의 후속 집계가 끝났다는 것은 서로 다른 상태입니다. 또한 원본 장비의 지역 시각과 서버가 수신한 시각을 혼동하면 날짜 경계가 달라질 수 있으므로 형식·시간대 처리를 명시했습니다.</p>
-    </section>
-  </article>
+  <section class="case-section">
+    <h2>분류가 누락된 단계를 추적하려면</h2>
+    <p>최종 저장값만 보면 어떤 실행 환경에서 분류가 달라졌는지 알기 어렵습니다. Java 17 수집 서버에서 처리 시도마다 실행 인스턴스와 코드 버전을 남겼습니다. 성공하면 예상 분류와 실제 저장값을, 실패하면 오류와 재시도 여부를 기록했습니다.</p>
+    <p>Java 8 ERP에서는 수집 이벤트와 출퇴근 자료를 각각의 식별 기준에 맞춰 대조했습니다. 야간근무처럼 기록일과 근무일이 다를 수 있어 재계산할 날짜를 정할 때 앞뒤 날짜도 살폈습니다.</p>
+  </section>
 </SiteLayout>

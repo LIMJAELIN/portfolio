@@ -1,63 +1,30 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { caseUrl } from '../../data/cases';
 ---
 
-<SiteLayout
-  title="월근태 마감 이후 변경 감지·선택 재집계 | 임재린"
-  description="근태 마감 이후 원천 기록 변경을 감지하고 확인·선택 재집계 흐름을 Spring/MyBatis로 구성한 개발 사례입니다."
->
-  <header class="case-hero">
-    <div class="shell">
-      <div class="breadcrumb"><a href={`${base}/#projects`}>사례 목록</a> &nbsp;/&nbsp; 월근태 마감 후 변경 감지와 선택 재집계</div>
-      <div class="case-hero-grid">
-        <div>
-          <p class="eyebrow">Case 05 · Company Work · Transaction / Data Integrity</p>
-          <h1>월근태 마감 후 변경 감지와 선택 재집계</h1>
-          <p class="case-lead">한 달의 근무시간을 확정한 뒤 출퇴근·휴가 기록이 바뀌면, 담당자가 변경 내용을 확인하고 필요한 날짜만 다시 계산할 수 있도록 한 사례입니다.</p>
-        </div>
-        <dl class="case-facts">
-          <div><dt>Role</dt><dd>ERP Developer</dd></div>
-          <div><dt>Focus</dt><dd>Closing / Rebuild</dd></div>
-          <div><dt>Backend</dt><dd>Spring / MyBatis</dd></div>
-          <div><dt>DB</dt><dd>Oracle</dd></div>
-        </dl>
+<SiteLayout>
+  <section class="case-section">
+    <h2>마감 뒤에 휴가가 바뀌면</h2>
+    <p>예를 들어 한 달의 근무시간을 확정한 뒤 하루치 휴가가 정정되면, 그날의 근무시간과 월 합계가 모두 달라질 수 있습니다. 담당자가 어떤 기록이 바뀌었는지 먼저 확인하고, 다시 계산할 날짜를 직접 선택할 수 있도록 했습니다.</p>
+    <figure class="case-illustration">
+      <figcaption>휴가 정정이 월 합계에 반영되는 과정</figcaption>
+      <div class="case-sequence">
+        <div><span>01</span><strong>변경 감지</strong><small>일별 집계 이후 수정된 기록을 찾습니다.</small></div>
+        <div><span>02</span><strong>날짜 선택</strong><small>담당자가 변경 사유와 적용할 날짜를 확인합니다.</small></div>
+        <div><span>03</span><strong>정정 반영</strong><small>선택한 날짜를 다시 계산하고 월 합계를 갱신합니다.</small></div>
       </div>
-    </div>
-  </header>
+    </figure>
+  </section>
 
-  <article class="case-body">
-    <section class="case-section">
-      <h2>01. 문제 — 마감 값과 원천 변경의 충돌</h2>
-      <p>근태 마감은 한 달 동안의 출퇴근과 휴가 등을 확인해 근무시간을 확정하는 작업입니다. 마감 후에도 출퇴근·휴가·출장·근무계획 기록이 바뀔 수 있습니다. 무조건 다시 계산하면 확정한 결과가 의도치 않게 바뀌고, 변경을 무시하면 실제 기록과 계산 결과가 달라질 수 있습니다.</p>
-      <p>따라서 <strong>변경을 찾아내는 단계</strong>와 <strong>담당자가 확인하고 필요한 날짜만 적용하는 단계</strong>를 분리했습니다.</p>
-      <figure class="case-illustration" aria-labelledby="closing-title">
-        <figcaption id="closing-title">마감 뒤 변경이 발견됐을 때</figcaption>
-        <div class="case-sequence">
-          <div><span>01</span><strong>기초 기록 변경</strong><small>출퇴근·휴가·출장·근무계획</small></div>
-          <div><span>02</span><strong>담당자가 변경 확인</strong><small>변경된 날짜와 사유를 검토</small></div>
-          <div><span>03</span><strong>선택 날짜 반영</strong><small>재집계 후 월집계 갱신</small></div>
-        </div>
-      </figure>
-    </section>
+  <section class="case-section">
+    <h2>확인한 날짜가 다시 목록에 뜨는 조건</h2>
+    <p>휴가, 출장, 출퇴근 기록, 근무계획의 최종 수정 시각을 일별 집계 시각과 비교했습니다. 담당자가 이미 확인한 날짜라면 확인 시각도 함께 봅니다. 확인 후 기록이 한 번 더 바뀌면 그 날짜를 다시 표시합니다.</p>
+  </section>
 
-    <section class="case-section">
-      <h2>02. 구현 — 변경 감지, 확인, 선택 재집계</h2>
-      <div class="flow" aria-label="월마감 변경 감지 흐름">
-        <div class="flow-step">출퇴근·휴가 등 기록</div>
-        <div class="flow-step">변경시각 비교</div>
-        <div class="flow-step">변경 확인</div>
-        <div class="flow-step emphasis">선택 날짜 재집계</div>
-        <div class="flow-step">월집계 갱신</div>
-      </div>
-      <p>출퇴근·휴가·출장·근무계획의 마지막 수정 시각과 하루 근태를 계산한 시각을 비교해 다시 확인할 날짜와 변경 사유를 보여줍니다. 담당자가 확인한 뒤 기록이 다시 바뀌면 확인이 필요한 날짜로 다시 표시합니다.</p>
-      <p>적용 경로에서는 마감된 월근태 행을 <code>SELECT FOR UPDATE</code>로 잠그고, 대상 날짜가 마감 범위 안에 있는지 검증한 뒤 선택 날짜의 집계와 월집계 갱신을 트랜잭션으로 연결했습니다. 다른 수정 화면에서도 마감 상태의 변경을 차단하도록 연계했습니다.</p>
-    </section>
-
-    <section class="case-section">
-      <h2>03. 트랜잭션 경계 — 재집계 경로에 따라 다름</h2>
-      <p>마감 후 변경 적용 기능과 별도로, 사원·근무일별 재집계 API는 대상을 각각 처리합니다. 각 대상을 성공·건너뜀·실패로 분리해 기록할 수 있지만, <strong>마감 후 선택 적용과 대상별 독립 처리 API는 서로 다른 트랜잭션 경로</strong>입니다.</p>
-    </section>
-  </article>
+  <section class="case-section">
+    <h2>일별 결과와 월 합계를 함께 갱신한 이유</h2>
+    <p>날짜별 근무시간만 바뀌고 월 합계가 그대로 남으면 두 화면의 값이 맞지 않습니다. 정정 요청을 받으면 <code>SELECT FOR UPDATE</code>로 마감 행을 잠근 뒤 대상 사원과 날짜가 해당 마감 기간에 속하는지 다시 확인했습니다.</p>
+    <p><strong>마감 해제, 선택한 날짜의 재집계, 월 합계 갱신</strong>을 한 트랜잭션으로 묶었습니다. 여러 사원의 기록을 개별 처리하는 <a href={caseUrl("batch-partial-failure")}>일근태 재집계 API</a>에서는 사원과 근무일별로 트랜잭션을 나눴습니다.</p>
+  </section>
 </SiteLayout>
