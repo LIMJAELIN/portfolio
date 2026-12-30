@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { caseUrl } from '../../data/cases';
+---
+
+<SiteLayout>
+  <section class="case-section">
+    <h2>수동으로 가져오던 기록을 정기적으로 수집</h2>
+    <p>담당자가 화면에서 수집 날짜를 선택해 가져오던 출퇴근 기록에 정기 수집 배치를 추가했습니다. 기록이 자주 들어오는 출근 시간대에는 수집 간격을 줄이고, 수동으로 특정 기간을 다시 가져오는 기능도 함께 개발했습니다.</p>
+    <figure class="case-illustration">
+      <figcaption>장비 기록부터 ERP 근태까지</figcaption>
+      <div class="case-sequence">
+        <div><span>01</span><strong>장비 기록 수집</strong><small>수집 앱과 서버에서 출퇴근 기록을 전달합니다.</small></div>
+        <div><span>02</span><strong>ERP 정기 수집</strong><small>새 기록을 주기적으로 가져오도록 배치를 실행합니다.</small></div>
+        <div><span>03</span><strong>누락·변경 보정</strong><small>늦게 들어온 기록과 누락된 이력을 다시 처리합니다.</small></div>
+      </div>
+    </figure>
+  </section>
+  <section class="case-section">
+    <h2>누락된 기록을 찾아 보정하는 배치 3종</h2>
+    <div class="two-column">
+      <div class="note-box"><h3>일근태 재집계</h3><p>다시 집계할 필요가 있는 일근태를 찾아 계산합니다.</p></div>
+      <div class="note-box"><h3>전일 출퇴근 재집계</h3><p>뒤늦게 들어온 출퇴근 기록을 다음 처리에 반영합니다.</p></div>
+    </div>
+    <div class="note-box full-note"><h3>소속이력 보정</h3><p>빠진 소속이력을 찾아 보정합니다. 처리 결과를 건별로 기록하고 일부 대상이 실패해도 다음 대상을 이어서 처리하도록 개발했습니다.</p></div>
+  </section>
+  <section class="case-section">
+    <h2>재수집과 재집계가 필요한 경우</h2>
+    <p>과거 기간을 가져오는 작업은 <a href={caseUrl('attendance-history')}>7일 단위의 비동기 수집</a>으로 나누었습니다. <a href={caseUrl('batch-partial-failure')}>일근태 재집계 API</a>는 사원·근무일별로 실패를 격리하는 별도 흐름으로 처리했습니다.</p>
+  </section>
+</SiteLayout>

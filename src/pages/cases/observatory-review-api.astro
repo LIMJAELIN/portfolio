@@ -1,0 +1,24 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout>
+  <section class="case-section">
+    <h2>같은 검토 요청이 동시에 들어왔을 때</h2>
+    <p>개인 프로젝트의 검토 이력 저장 API에서 동일한 요청이 동시에 처리되는 경우를 고려했습니다. Spring Data JPA와 PostgreSQL 고유 제약을 사용해 중복 저장을 막았습니다.</p>
+    <figure class="case-illustration">
+      <figcaption>PostgreSQL 통합 테스트: 동일한 요청 2건</figcaption>
+      <div class="case-sequence">
+        <div><span>요청 A</span><strong>201 Created</strong><small>검토 이력 한 건이 저장됩니다.</small></div>
+        <div><span>요청 B</span><strong>409 Conflict</strong><small>고유 제약에 의해 중복 저장되지 않습니다.</small></div>
+        <div><span>확인</span><strong>저장 행 1건</strong><small>두 요청이 끝난 뒤 DB에 저장된 행의 수를 검증합니다.</small></div>
+      </div>
+    </figure>
+    <p>저장 전에 존재 여부를 확인하는 것만으로는 두 요청이 함께 통과할 수 있습니다. DB의 고유 제약과 트랜잭션 안의 저장으로 최종 상태를 확인했습니다.</p>
+  </section>
+  <section class="case-section">
+    <h2>공개 데모는 별도 읽기 전용 서비스</h2>
+    <p>공개 데모는 원본 서비스에서 분리해 합성 데이터를 사용합니다. JDBC 조회 계정에는 읽기 권한만 부여하고, Testcontainers 통합 테스트로 읽기 허용과 쓰기 거부를 확인했습니다.</p>
+    <p><a href="https://github.com/LIMJAELIN/StratDock-Observatory-demo" target="_blank" rel="noreferrer">공개 데모 코드 보기 ↗</a></p>
+  </section>
+</SiteLayout>

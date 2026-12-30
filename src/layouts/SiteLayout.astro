@@ -6,7 +6,7 @@ import { cases, caseUrl, home } from '../data/cases';
 const index = cases.findIndex(item => Astro.url.pathname === caseUrl(item.slug));
 const current = cases[index];
 const title = current ? `${current.title} | 임재린` : '임재린 | Java / Spring 백엔드 개발자';
-const description = current?.summary ?? '임재린의 백엔드 개발 포트폴리오입니다. Java와 Spring으로 개발한 인사·근태 ERP, 장비 데이터 수집 서버와 외부 API 연동 사례를 소개합니다.';
+const description = current?.summary ?? '임재린의 백엔드 개발 포트폴리오입니다. Java와 Spring으로 개발한 근무계획 자동화, 그룹웨어·ESS 근태 API, 장비 데이터 수집 및 재처리 사례를 소개합니다.';
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const navigation = [
   { label: '소개', href: home },

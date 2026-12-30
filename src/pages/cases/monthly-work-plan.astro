@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { caseUrl } from '../../data/cases';
+---
+
+<SiteLayout>
+  <section class="case-section">
+    <h2>하루치 생성에서 두 달치 근무계획 생성으로</h2>
+    <p>기존 배치는 매일 당일의 근무계획을 만들었고 교대근무는 생성 대상에 포함하지 않았습니다. 월 근무계획 배치를 재작성해 당월과 익월의 계획을 미리 생성하고, 교대조의 근무 순번과 휴일도 함께 계산하도록 했습니다.</p>
+    <figure class="case-illustration">
+      <figcaption>월 근무계획 배치가 처리하는 범위</figcaption>
+      <div class="case-sequence">
+        <div><span>01</span><strong>근무정책 조회</strong><small>사원에게 배정된 정책과 교대근무 패턴을 확인합니다.</small></div>
+        <div><span>02</span><strong>일별 계획 계산</strong><small>당월·익월의 날짜별 근무 유형과 시간을 정합니다.</small></div>
+        <div><span>03</span><strong>계획 저장</strong><small>새 계획과 갱신이 필요한 계획을 구분해 일괄 저장합니다.</small></div>
+      </div>
+    </figure>
+  </section>
+  <section class="case-section">
+    <h2>사원과 날짜마다 반복하던 DB 작업</h2>
+    <p>기존 방식은 사원과 날짜별로 존재 여부를 확인하고, 번호를 발급해 신청과 계획 자료를 저장했습니다. 기존 계획을 한 번에 조회하고 신규 계획의 번호를 일괄 발급한 뒤 여러 건씩 저장하는 구조로 변경했습니다.</p>
+    <div class="comparison-grid">
+      <div><span>변경 전</span><strong>사원 × 날짜별 반복 처리</strong><p>존재 확인 → 채번 → 저장</p></div>
+      <div><span>변경 후</span><strong>조회·채번·저장 일괄 처리</strong><p>대상 조회 → 계획 계산 → 변경분 저장</p></div>
+    </div>
+  </section>
+  <section class="case-section">
+    <h2>담당자가 수동으로 바꾼 계획은 유지</h2>
+    <p>자동 생성 전에 기존 계획과 수정 상태를 확인했습니다. 담당자가 직접 바꾼 계획은 덮어쓰지 않고, 자동 계산값이 기존과 같은 경우도 불필요하게 갱신하지 않도록 했습니다.</p>
+    <p><a href={caseUrl('work-schedule-policy')}>교대근무와 휴게시간 계산</a> 사례에서 근무일·휴일·교대 순번을 처리한 업무 규칙을 더 볼 수 있습니다.</p>
+  </section>
+</SiteLayout>

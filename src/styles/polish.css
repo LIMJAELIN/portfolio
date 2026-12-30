@@ -149,3 +149,41 @@
   .case-lead { margin-top: 12px; font-size: 16px; }
   .case-illustration { margin-top: 22px; }
 }
+
+/* Keep the homepage compact and make the selected cases easy to scan. */
+.resume-sheet { width: min(calc(100% - 40px), 980px); }
+.intro-photo { border-radius: 10px; border: 1px solid var(--border); }
+.intro-links { align-items: center; gap: 10px 18px; }
+.intro-links .intro-primary { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 14px; color: #fff; background: var(--navy); border-radius: 7px; text-decoration: none; }
+.intro-links .intro-primary:hover { background: #2e4866; }
+.featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.featured-grid a { min-height: 214px; padding: 22px 23px; background: #fff; border-radius: 10px; box-shadow: 0 2px 7px rgba(24, 42, 67, .035); border-top: 3px solid #527d9b; }
+.featured-grid a:first-child { border-top-color: #2d5a88; }
+.featured-grid strong { margin-top: 8px; font-size: 21px; text-wrap: pretty; }
+.featured-grid p { margin: 8px 0 14px; }
+.featured-grid .featured-stack { color: #53647a; font-size: 12px; line-height: 1.5; margin-top: auto; }
+.featured-grid b { margin-top: 8px; }
+.resume-section .section-label { color: var(--navy); font-size: 25px; letter-spacing: -.04em; font-weight: 800; }
+.flat-project h3 { margin-top: 18px; font-size: 21px; }
+.project-row { transition: background .15s; padding-inline: 4px; border-radius: 4px; }
+.project-row:hover { background: #f8fafc; }
+.comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
+.comparison-grid > div { border: 1px solid #d7e2eb; border-radius: 9px; padding: 20px; }
+.comparison-grid > div:last-child { background: #f0f6fc; border-color: #c2d6e9; }
+.comparison-grid span, .comparison-grid strong { display: block; }
+.comparison-grid span { color: #345c88; margin-bottom: 8px; font-weight: 750; font-size: 13px; }
+.comparison-grid strong { font-size: 17px; }
+.comparison-grid p { margin: 6px 0 0; font-size: 14px; }
+.full-note { margin-top: 14px; }
+@media (max-width: 820px) {
+  .featured-grid { grid-template-columns: 1fr; }
+  .featured-grid a { padding: 18px; min-height: 0; }
+  .featured-grid strong { font-size: 19px; }
+}
+@media (max-width: 560px) {
+  .resume-sheet { width: min(calc(100% - 32px), 980px); }
+  .intro-links { gap: 10px 16px; }
+  .intro-links .intro-primary { flex: 0 0 auto; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .resume-section .section-label { font-size: 22px; }
+}
