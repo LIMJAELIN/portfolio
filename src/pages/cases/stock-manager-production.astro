@@ -23,4 +23,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     <p>대시보드를 여는 도중 발생한 교착 상태의 호출 기록을 따라가 보니, 데이터를 읽기 위해 DB에 연결할 때마다 스키마 초기화 코드가 인덱스 생성 구문을 실행하고 있었습니다.</p>
     <p>PostgreSQL 대시보드 조회 경로에서는 스키마 초기화를 건너뛰도록 변경했습니다. 조회할 때 초기화가 실행되지 않는지 확인하는 회귀 테스트도 추가했습니다.</p>
   </section>
+  <section class="case-section">
+    <h2>공개 코드</h2>
+    <p>시세 집계와 요청 상태 관리 부분을 분리했습니다. 가상 데이터로 실행할 수 있고, AWS 배포 설정이나 실제 주문 기능은 포함하지 않습니다.</p>
+    <p><a href="https://github.com/LIMJAELIN/stock-manager-core" target="_blank" rel="noreferrer">시세 집계와 요청 상태 관리 코드 · Python ↗</a></p>
+  </section>
 </SiteLayout>

@@ -20,4 +20,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     <p>수집기가 외부 시세 요청에 실패해도 마지막으로 받은 값이 아직 유효할 수 있습니다. 마지막 수집 성공 시각이 허용 범위 안에 있는지 확인하고, 종가처럼 거래 세션에 따라 의미가 달라지는 자료는 요청한 세션과 일치하는지도 검사했습니다.</p>
     <p>최근 요청의 성공 여부와 저장된 자료의 사용 가능 여부를 따로 판단했습니다. 이 조건은 외부 시세 서비스에 연결하지 않는 테스트로 확인했습니다.</p>
   </section>
+  <section class="case-section">
+    <h2>공개 코드</h2>
+    <p>제가 맡은 웹 대시보드를 가상 데이터로 실행할 수 있게 구성했습니다. 외부 수집 서버 없이 역할별 화면을 살펴볼 수 있습니다.</p>
+    <p><a href="https://github.com/LIMJAELIN/stock-dashboard-demo" target="_blank" rel="noreferrer">가상 데이터로 실행하는 대시보드 코드 · Next.js ↗</a></p>
+  </section>
 </SiteLayout>

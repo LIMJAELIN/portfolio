@@ -71,12 +71,19 @@ const skills = [
           <p>{team.summary}</p>
           <p>사용자가 다른 리포트를 열면 이전 요청을 취소하고, 늦게 온 응답이 새 본문을 덮어쓰지 않도록 요청 순번을 확인했습니다. 시세를 가져오지 못했을 때는 마지막 수집 성공 시각과 거래 세션을 기준으로 기존 데이터를 쓸 수 있는지 판단했습니다.</p>
           <a href={caseUrl(team.slug)}>리포트 조회와 시세 수집 사례 보기 →</a>
+          <a href="https://github.com/LIMJAELIN/stock-dashboard-demo" target="_blank" rel="noreferrer">가상 데이터로 실행하는 대시보드 코드 · Next.js ↗</a>
           <p class="stack-line">{team.stack}</p>
         </article>
       </section>
 
       <section class="resume-section" id="personal-projects">
         <h2 class="section-label">개인 프로젝트</h2>
+        <article class="flat-project">
+          <h3>Spring과 JPA 동작을 검증하는 테스트</h3>
+          <p>연관 데이터를 조회할 때 발생하는 SQL 개수를 비교하고, 같은 데이터를 동시에 수정할 때 낙관적 잠금이 동작하는지 확인했습니다. 외부 트랜잭션이 롤백될 때 내부 작업의 저장 결과도 전파 방식별로 비교했습니다.</p>
+          <a href="https://github.com/LIMJAELIN/backend-engineering-lab" target="_blank" rel="noreferrer">실험 코드와 테스트 보기 ↗</a>
+          <p class="stack-line">Java, Spring Boot, Spring Data JPA, PostgreSQL</p>
+        </article>
         <article class="flat-project">
           <h3>StratDock Observatory</h3>
           <p>연구 실행 기록과 검토 이력을 관리하는 API와 화면을 개발했습니다. 원본 서비스에서 Spring Data JPA와 DB 고유 제약으로 동시 중복 요청을 처리하고, PostgreSQL 통합 테스트로 저장 결과를 확인했습니다.</p>
@@ -87,6 +94,7 @@ const skills = [
         <article class="flat-project">
           <h3>Stock-manager</h3>
           <p>이전 개인 프로젝트에서 데이터 수집 애플리케이션을 AWS에 배포했습니다. 컨테이너 로그에서 기동 실패 원인을 찾았습니다. PostgreSQL 교착 상태가 재시도 이후에도 발생해 대시보드 조회와 스키마 초기화를 분리했습니다.</p>
+          <a href="https://github.com/LIMJAELIN/stock-manager-core" target="_blank" rel="noreferrer">시세 집계와 요청 상태 관리 코드 · Python ↗</a>
           {personal.map(item => <a href={caseUrl(item.slug)}>{item.title} →</a>)}
           <p class="stack-line">Python, Docker, AWS ECS/Fargate, RDS, GitHub Actions</p>
         </article>
